@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909"><meta name="description" content="STONE SC — منصة المدينة الرقمية"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#090909"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="STONE SC — منصة المدينة الرقمية"><link rel="manifest" href="manifest.webmanifest">
 <title>STONE SC</title>
 <style>
 :root{--bg:#090909;--panel:#151515;--gold:#d5ad55;--muted:#929292;--line:#2b2b2b;--blue:#72adf2}
@@ -15,7 +15,7 @@
 <section id="auth" class="screen active"><div class="authwrap"><div class="emblem">SC</div><div class="eyebrow">STONE CITY SYSTEM</div><h1 id="authTitle">دخول النظام</h1><p class="muted">منصة المدينة الرقمية<br>سجّل دخولك للوصول إلى مساحتك.</p>
 <div class="form"><label class="field"><span>البريد الإلكتروني</span><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></label><label class="field"><span>كلمة المرور</span><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></label><label class="field hidden" id="nameField"><span>الاسم الظاهر</span><input id="displayName" maxlength="60" placeholder="اسمك داخل النظام"></label><button class="primary" id="authAction">تسجيل الدخول</button><button class="switch" id="authSwitch">إنشاء حساب جديد</button><div class="error" id="authError"></div></div></div></section>
 <section id="home" class="screen"><div class="header"><div><h2>الرئيسية</h2><div class="sub" id="greeting">مساحتك الرقمية</div></div><div class="status">STONE • ONLINE</div></div>
-<div class="banner"><small>WELCOME TO STONE CITY</small><h3>كل المدينة في جهاز واحد.</h3><p>منصة محاكاة للمدينة بتطبيقات مستقلة وبيانات مرتبطة بحسابك.</p></div>
+<div class="banner"><small>WELCOME TO STONE CITY</small><h3>كل المدينة في جهاز واحد.</h3><p>منصة محاكاة للمدينة بتطبيقات مستقلة وبيانات مرتبطة بحسابك.</p><button class="secondary" id="install">إضافة إلى الشاشة الرئيسية</button></div>
 <div class="grid2"><div class="tile"><strong>رقم العميل</strong><small id="customerNo">جارٍ التحميل…</small></div><div class="tile"><strong>حالة الحساب</strong><small id="accountStatus">جارٍ التحميل…</small></div></div>
 <div class="section-title">التطبيقات الرئيسية</div><div class="apps">
 <button class="app" data-app="activation"><div class="ico">✓</div><b>التفعيل</b><span>اعتماد الحساب</span></button>
@@ -128,6 +128,10 @@ async function settings(c){c.append(panel('الملف الشخصي','حدّث ا
 document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>openApp(b.dataset.app));$('#back').onclick=()=>screen('home');$('#navhome').onclick=()=>screen('home');$('#navapps').onclick=()=>screen('home');$('#navlogout').onclick=async()=>{await db.auth.signOut();currentUser=null;profile=null;screen('auth')};
 db.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_OUT'){screen('auth')}});
 (async()=>{try{let {data}=await db.auth.getSession();if(data.session)await enter()}catch(e){console.error(e)}})();
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+$('#install').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else{alert('على iPhone: افتح الموقع في Safari، ثم قائمة المشاركة، واختر إضافة إلى الشاشة الرئيسية.')}};
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#install').classList.add('hidden');
 function tick(){let d=new Date();$('#time').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
