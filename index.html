@@ -29,6 +29,10 @@
 <button class="app" data-app="messages"><div class="ico">✉</div><b>الرسائل</b><span>مراسلاتك</span></button>
 <button class="app" data-app="contacts"><div class="ico">▤</div><b>جهات الاتصال</b><span>دليلك</span></button>
 <button class="app" data-app="settings"><div class="ico">⚙</div><b>الإعدادات</b><span>حسابك</span></button>
+<button class="app" data-app="camera"><div class="ico">◉</div><b>الكاميرا</b><span>التقاط الصور</span></button>
+<button class="app" data-app="status"><div class="ico">◌</div><b>الحالات</b><span>يوميات المدينة</span></button>
+<button class="app" data-app="social"><div class="ico">◎</div><b>STONE SOCIAL</b><span>منشورات المدينة</span></button>
+<button class="app hidden" data-app="admin"><div class="ico">♛</div><b>الإدارة</b><span>إدارة النظام</span></button>
 </div></div><div class="page-dots" id="pageDots"><span class="page-dot active"></span><span class="page-dot"></span></div><div class="dock" id="dock"></div>
 </section>
 <section id="detail" class="screen"><button class="back" id="back">← رجوع للرئيسية</button><div class="header"><div><h2 id="title">التطبيق</h2><div class="sub" id="desc"></div></div><div class="status">STONE SC</div></div><div class="panel"><h3 id="welcome">مساحة القطاع</h3><p id="body"></p></div><div id="content"></div></section>
@@ -49,7 +53,11 @@ bank:['البنك','الخدمات المالية داخل المدينة','ال
 citizen:['المواطن','ملف المواطن والشخصيات','أنشئ شخصياتك وتابع بياناتها داخل المدينة.'],
 messages:['الرسائل','مركز المراسلات','أرسل رسائل نصية إلى حسابات مسجلة في النظام.'],
 contacts:['جهات الاتصال','دليل جهات الاتصال','أضف جهات الاتصال المرتبطة بحسابك.'],
-settings:['الإعدادات','إعدادات الحساب','تحكم ببيانات الملف الشخصي والجلسة.']
+settings:['الإعدادات','إعدادات الحساب','تحكم ببيانات الملف الشخصي والجلسة.'],
+camera:['الكاميرا','كاميرا STONE CITY','التقط صورة أو اختر صورة من جهازك للعرض داخل الهاتف.'],
+status:['الحالات','حالات المدينة','انشر حالة نصية محلية على هذا الجهاز.'],
+social:['STONE SOCIAL','شبكة المدينة','منشورات محلية تجريبية لعالم لعب الأدوار.'],
+admin:['لوحة الإدارة','إدارة STONE CITY','طلبات التفعيل والأعضاء والقطاعات والصلاحيات.']
 };
 function appIconUrl(key){const D={"activation":["#183b31","#52c99b","M32 9l17 7v12c0 11-7 18-17 23C22 46 15 39 15 28V16z M23 31l6 6 13-15"],"government":["#46351a","#e7bd64","M10 24L32 10l22 14M15 25h34M18 27v17m9-17v17m10-17v17m9-17v17M13 47h38"],"police":["#102c4d","#79baff","M32 9l18 8v12c0 12-8 19-18 24-10-5-18-12-18-24V17z M32 19v22m-9-11h18"],"intelligence":["#29263e","#b6a8f4","M32 10c-13 0-23 10-23 22s10 22 23 22 23-10 23-22S45 10 32 10z M9 32h46M32 10c8 8 8 36 0 44M32 10c-8 8-8 36 0 44"],"gangs":["#40251d","#d99a73","M32 10l20 12v20L32 54 12 42V22z M21 29h22M21 37h22"],"bank":["#3d3018","#e5c06d","M9 23L32 10l23 13M13 25h38M17 27v17m10-17v17m10-17v17m10-17v17M11 47h42"],"citizen":["#24343a","#a9d5dd","M32 11a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M14 53c1-11 8-17 18-17s17 6 18 17"],"messages":["#173c35","#6be0b6","M10 15h44v29H29L17 53v-9h-7z M19 25h26M19 33h19"],"contacts":["#303746","#b8c7e8","M12 12h40v40H12z M23 25a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M17 44c1-8 5-12 12-12s11 4 12 12"],"settings":["#343434","#dddddd","M32 11v7m0 28v7M11 32h7m28 0h7M17 17l5 5m20 20 5 5m0-30-5 5M22 42l-5 5 M32 22a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"]};const [bg,fg,path]=D[key]||D.settings;const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="l"><stop stop-color="'+fg+'"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><path d="'+path+'" fill="none" stroke="url(#l)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19V9q0-5 5-5h10M60 45v10q0 5-5 5H45" fill="none" stroke="'+fg+'" stroke-opacity=".4" stroke-width="2"/></svg>';return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg)}function setupAppPages(){const pager=$('#appPager'),pageA=$('#appPageA');if(!pager||!pageA)return;const buttons=[...pageA.querySelectorAll('[data-app]')];const pageB=el('div','app-page');pageB.id='appPageB';buttons.forEach((b,i)=>{const holder=b.querySelector('.ico');if(holder){const img=el('img');img.alt=b.querySelector('b')?.textContent||'تطبيق';img.src=appIconUrl(b.dataset.app);holder.replaceChildren(img)}(i<5?pageA:pageB).append(b)});pager.append(pageB);const dock=$('#dock');['bank','messages','government','settings'].forEach(k=>{const original=buttons.find(b=>b.dataset.app===k);if(original){const clone=original.cloneNode(true);clone.classList.remove('hidden');dock.append(clone)}});const dots=[...$('#pageDots').children];pager.addEventListener('scroll',()=>{const idx=Math.round(pager.scrollLeft/(pager.clientWidth||1));dots.forEach((d,i)=>d.classList.toggle('active',i===idx))},{passive:true});document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>openApp(b.dataset.app))}
 function screen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));$('#nav').classList.toggle('hidden',id==='auth');$('#homeIndicator').classList.toggle('hidden',id==='auth')}
@@ -80,6 +88,10 @@ else if(key==='government')await documents(c);
 else if(key==='messages')await messages(c);
 else if(key==='contacts')await contacts(c);
 else if(key==='settings')await settings(c);
+else if(key==='camera')await cameraApp(c);
+else if(key==='status')await localFeed(c,'status');
+else if(key==='social')await localFeed(c,'social');
+else if(key==='admin')await adminPanel(c);
 else await sector(c,key);
 }catch(e){c.append(empty(fail(e)))}}
 async function callAction(payload){const {data,error}=await db.functions.invoke('stone-sc-actions',{body:payload});if(error)throw error;if(data?.error)throw new Error(data.error);return data}
@@ -91,6 +103,36 @@ async function activation(c){
  if(mine.length){mine.forEach(x=>{let p=el('div','item');let d=el('div');d.append(el('strong','',statusText(x.status)),el('small','',new Date(x.requested_at).toLocaleString('ar')));p.append(d,el('span','tag',x.status==='pending'?'بانتظار الإدارة':statusText(x.status)));c.append(p)})}
  if(!mine.some(x=>x.status==='pending'))c.append(button(mine.some(x=>x.status==='rejected')?'إعادة إرسال طلب التفعيل':'إرسال طلب التفعيل',async()=>{let {error}=await db.from('activation_requests').insert({owner_id:currentUser.id,status:'pending'});if(error)alert(fail(error));else openApp('activation')}));
  try{let {data:queue,error:qe}=await db.from('activation_requests').select('id,owner_id,status,requested_at').eq('status','pending').order('requested_at',{ascending:true}).limit(100);if(!qe&&queue?.length){c.append(el('div','section-title','طلبات التفعيل — الإدارة'));for(const x of queue){if(x.owner_id===currentUser.id)continue;let p=el('div','panel');p.append(el('h3','', 'طلب تفعيل'),el('p','', 'رقم الحساب: '+x.owner_id));let row=el('div','inline');row.append(button('اعتماد',async()=>{let {error}=await db.from('activation_requests').update({status:'approved',reviewed_by:currentUser.id}).eq('id',x.id);if(error)alert(fail(error));else openApp('activation')},'primary'),button('رفض',async()=>{let {error}=await db.from('activation_requests').update({status:'rejected',reviewed_by:currentUser.id}).eq('id',x.id);if(error)alert(fail(error));else openApp('activation')},'danger'));p.append(row);c.append(p)}}}catch(e){}
+}
+async function cameraApp(c){
+ c.append(panel('كاميرا STONE','اختر الكاميرا لالتقاط صورة أو اختر صورة من ألبوم جهازك. الصور هنا للعرض على جهازك فقط حالياً.'));
+ const input=el('input');input.type='file';input.accept='image/*';input.setAttribute('capture','environment');input.style.cssText='width:100%;padding:14px;background:#181818;color:#ddd;border-radius:12px;border:1px solid #444';
+ const preview=el('img');preview.alt='معاينة الصورة';preview.style.cssText='display:none;width:100%;max-height:420px;object-fit:contain;border-radius:18px;margin-top:14px;background:#050505';
+ input.onchange=()=>{const file=input.files?.[0];if(!file)return;if(!file.type.startsWith('image/'))return alert('اختر صورة فقط');if(file.size>8*1024*1024)return alert('حجم الصورة يجب أن يكون أقل من 8MB');preview.src=URL.createObjectURL(file);preview.style.display='block'};
+ c.append(input,preview);
+}
+async function localFeed(c,kind){
+ const key='stone_sc_'+kind+'_v1',label=kind==='status'?'حالة':'منشور';
+ c.append(panel(kind==='status'?'حالات المدينة':'STONE SOCIAL','محتوى محلي تجريبي محفوظ على هذا الجهاز. ليس منشوراً عاماً بين اللاعبين بعد.'));
+ const [w,txt]=field('اكتب '+label,'شارك شيئاً مع المدينة');txt.maxLength=500;
+ c.append(w,button('نشر '+label,()=>{const items=JSON.parse(localStorage.getItem(key)||'[]');if(!txt.value.trim())return alert('اكتب محتوى أولاً');items.unshift({text:txt.value.trim(),date:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(items.slice(0,50)));openApp(kind);}));
+ const items=JSON.parse(localStorage.getItem(key)||'[]');
+ if(!items.length)c.append(empty('لا توجد منشورات بعد.'));
+ items.forEach(x=>{const p=panel(profile?.display_name||'مستخدم STONE',x.text);p.append(el('small','muted',new Date(x.date).toLocaleString('ar')));c.append(p)});
+}
+async function adminPanel(c){
+ const {data:membership,error}=await db.from('sector_memberships').select('role_key').eq('user_id',currentUser.id).eq('sector_id','government').maybeSingle();if(error)throw error;
+ if(!membership||!['owner','director','deputy_director','admin','manager'].includes(membership.role_key)){c.append(empty('لوحة الإدارة محمية. لا توجد صلاحية إدارية لهذا الحساب.'));return}
+ c.append(panel('مركز التحكم','صلاحيتك الحالية: '+membership.role_key+'. من هنا تراجع التفعيل وتدير عضويات القطاعات.'));
+ await activation(c);
+ c.append(el('div','section-title','إضافة عضو إلى قطاع'));
+ const [cw,customer]=field('رقم العميل','رقم العميل الظاهر في الرئيسية','number');
+ const sl=el('label','field');sl.append(el('span','','القطاع'));const sectorSelect=el('select');[['government','الحكومة'],['police','الشرطة'],['intelligence','الاستخبارات'],['gangs','العصابات'],['bank','البنك'],['citizen','المواطن']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;sectorSelect.append(o)});sl.append(sectorSelect);
+ const rl=el('label','field');rl.append(el('span','','الدور'));const role=el('select');[['manager','Manager'],['admin','Admin'],['director','Director'],['deputy_director','Deputy Director'],['officer','Officer'],['member','Member']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;role.append(o)});rl.append(role);
+ c.append(cw,sl,rl,button('إضافة العضوية',async()=>{try{const {data:user,error:ue}=await db.from('profiles').select('id,customer_number,display_name').eq('customer_number',Number(customer.value)).maybeSingle();if(ue)throw ue;if(!user)throw new Error('رقم العميل غير موجود.');const {error:ie}=await db.from('sector_memberships').upsert({user_id:user.id,sector_id:sectorSelect.value,role_key:role.value},{onConflict:'user_id,sector_id'});if(ie)throw ie;alert('تم تحديث عضوية '+(user.display_name||user.customer_number));openApp('admin')}catch(e){alert(fail(e))}}));
+ const {data:members,error:me}=await db.from('sector_memberships').select('user_id,sector_id,role_key,granted_at').order('granted_at',{ascending:false}).limit(100);if(me)throw me;
+ c.append(el('div','section-title','العضويات الحالية'));if(!members?.length)c.append(empty('لا توجد عضويات بعد.'));
+ members?.forEach(m=>{const p=el('div','item');p.append(el('strong','',m.sector_id+' • '+m.role_key),el('small','',m.user_id));c.append(p)});
 }
 async function characters(c){c.append(panel('شخصياتي','كل شخصية محفوظة في حسابك فقط.'));let [wrap,name]=field('اسم الشخصية','اكتب الاسم');let [dob,date]=field('تاريخ الميلاد','', 'date');let add=button('إضافة شخصية',async()=>{if(name.value.trim().length<2)return alert('اكتب اسماً من حرفين على الأقل');add.disabled=true;let {error}=await db.from('characters').insert({owner_id:currentUser.id,character_name:name.value.trim(),birth_date:date.value||null});add.disabled=false;if(error)alert(fail(error));else openApp('citizen')});c.append(wrap,dob,add);let {data,error}=await db.from('characters').select('id,character_name,birth_date,created_at').order('created_at',{ascending:false});if(error)throw error;c.append(el('div','section-title','قائمة الشخصيات'));if(!data.length)c.append(empty('لا توجد شخصيات حتى الآن.'));data.forEach(x=>{let i=el('div','item');let d=el('div');d.append(el('strong','',x.character_name),el('small','',x.birth_date||'لا يوجد تاريخ ميلاد'));i.append(d,el('span','tag','شخصية'));c.append(i)})}
 async function bank(c){
