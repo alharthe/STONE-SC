@@ -10,6 +10,7 @@ Deno.serve(async(req:Request)=>{
   const auth=createClient(URL,ANON,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data:ad,error:ae}=await auth.auth.getUser(token);const user=ad?.user;if(ae||!user)return reply({error:"Invalid session"},401);
   const admin=createClient(URL,SERVICE,{auth:{persistSession:false,autoRefreshToken:false}}),body=await req.json(),action=String(body?.action||"");
+  const {data:profile,error:profileError}=await admin.from("profiles").select("status").eq("id",user.id).single();if(profileError)throw profileError;if(profile.status!=="active")return reply({error:"Account activation required"},403);
   if(action==="request-document"){
    const type=String(body.document_type||""),allowed=["identity","license","job_card"];if(!allowed.includes(type))return reply({error:"Invalid document type"},400);
    const characterId=body.character_id?String(body.character_id):null;
