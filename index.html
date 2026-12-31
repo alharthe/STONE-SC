@@ -104,7 +104,18 @@ async function documents(c){
  data.forEach(x=>{let p=el('div','item'),d=el('div');d.append(el('strong','',({identity:'هوية',license:'رخصة',job_card:'بطاقة عمل'})[x.document_type]||x.document_type),el('small','',x.document_number||'بانتظار المراجعة'));p.append(d,el('span','tag',statusText(x.status)));c.append(p)});
  try{const q=await callAction({action:'list-document-queue'});if(q.items?.length){c.append(el('div','section-title','طلبات معلّقة — إدارة الحكومة'));for(const x of q.items){let p=el('div','panel');p.append(el('h3','',({identity:'طلب هوية',license:'طلب رخصة',job_card:'طلب بطاقة عمل'})[x.document_type]||x.document_type),el('p','', 'صاحب الطلب: '+x.owner_id));let row=el('div','inline');row.append(button('اعتماد',async()=>{try{await callAction({action:'review-document',document_id:x.id,status:'approved'});openApp('government')}catch(e){alert(fail(e))}},'primary'),button('رفض',async()=>{try{await callAction({action:'review-document',document_id:x.id,status:'rejected'});openApp('government')}catch(e){alert(fail(e))}},'danger'));p.append(row);c.append(p)}}}catch(e){}
 }
-async function sector(c,key){let {data,error}=await db.from('sector_memberships').select('role_key,granted_at,sectors(name_ar,name_en)').eq('sector_id',key).eq('user_id',currentUser.id).maybeSingle();if(error)throw error;if(!data){c.append(empty('هذا القسم غير متاح لحسابك حالياً. يلزم اعتماد عضويتك من الإدارة.'));return}c.append(panel('عضويتك في القطاع','الدور: '+data.role_key+' • العضوية مفعّلة'));let {data:records,error:e}=await db.from('sector_records').select('title,body,created_at').eq('sector_id',key).order('created_at',{ascending:false}).limit(30);if(e)throw e;if(!records.length)c.append(empty('لا توجد سجلات متاحة.'));records.forEach(r=>c.append(panel(r.title,typeof r.body==='string'?r.body:JSON.stringify(r.body))))}
+async function sector(c,key){
+ let {data,error}=await db.from('sector_memberships').select('role_key,granted_at,sectors(name_ar,name_en)').eq('sector_id',key).eq('user_id',currentUser.id).maybeSingle();if(error)throw error;
+ if(!data){c.append(empty('هذا القسم غير متاح لحسابك حالياً. يلزم اعتماد عضويتك من الإدارة.'));return}
+ c.append(panel('عضويتك في القطاع','الدور: '+data.role_key+' • العضوية مفعّلة'));
+ let form=el('div','panel');form.append(el('h3','','إضافة سجل جديد'));
+ let [tw,title]=field('عنوان السجل','اكتب عنواناً واضحاً');
+ let label=el('label','field');label.append(el('span','','التفاصيل'));let body=el('textarea');body.rows=4;body.maxLength=4000;body.placeholder='اكتب التفاصيل هنا';body.style.cssText='width:100%;background:#101010;border:1px solid #39352b;color:#fff;border-radius:12px;padding:13px;outline:none';label.append(body);
+ form.append(tw,label,button('حفظ السجل',async()=>{if(title.value.trim().length<2||!body.value.trim())return alert('أكمل عنوان السجل وتفاصيله');let {error}=await db.from('sector_records').insert({sector_id:key,created_by:currentUser.id,title:title.value.trim(),body:{text:body.value.trim()}});if(error)alert(fail(error));else openApp(key)}));c.append(form);
+ let {data:records,error:e}=await db.from('sector_records').select('id,title,body,created_at').eq('sector_id',key).order('created_at',{ascending:false}).limit(30);if(e)throw e;
+ c.append(el('div','section-title','سجلات القطاع'));if(!records.length)c.append(empty('لا توجد سجلات متاحة.'));
+ records.forEach(r=>c.append(panel(r.title,typeof r.body?.text==='string'?r.body.text:JSON.stringify(r.body))));
+}
 async function messages(c){
  c.append(panel('الرسائل','أرسل واستقبل الرسائل بين حسابات STONE SC باستخدام رقم العميل الظاهر في الصفحة الرئيسية.'));
  let [w,to]=field('رقم العميل للمستلم','مثال: 10','number');to.min='10';to.step='1';
