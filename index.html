@@ -62,7 +62,8 @@ async function enter(){currentUser=(await db.auth.getUser()).data.user;if(!curre
 $('#authSwitch').onclick=()=>{signup=!signup;$('#authTitle').textContent=signup?'إنشاء حساب':'دخول النظام';$('#authAction').textContent=signup?'إنشاء الحساب':'تسجيل الدخول';$('#authSwitch').textContent=signup?'لديك حساب؟ تسجيل الدخول':'إنشاء حساب جديد';$('#nameField').classList.toggle('hidden',!signup);$('#authError').textContent=''};
 $('#authAction').onclick=async()=>{let email=$('#email').value.trim(),password=$('#password').value;$('#authError').textContent='';if(!email||password.length<8){$('#authError').textContent='أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.';return}$('#authAction').disabled=true;try{if(signup){let {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:$('#displayName').value.trim()}}});if(error)throw error;if(!data.session){$('#authError').textContent='تم إنشاء الطلب. تحقق من بريدك لتأكيد الحساب ثم سجّل الدخول.';return}}else{let {error}=await db.auth.signInWithPassword({email,password});if(error)throw error}await enter()}catch(e){$('#authError').textContent=fail(e)}finally{$('#authAction').disabled=false}};
 async function openApp(key){currentApp=key;let a=apps[key];$('#title').textContent=a[0];$('#desc').textContent=a[1];$('#welcome').textContent=a[0]+' • STONE SC';$('#body').textContent=a[2];let c=$('#content');c.replaceChildren();screen('detail');try{
-if(key==='activation')await activation(c);\nelse if(key==='citizen')await characters(c);
+if(key==='activation')await activation(c);
+else if(key==='citizen')await characters(c);
 else if(key==='bank')await bank(c);
 else if(key==='government')await documents(c);
 else if(key==='messages')await messages(c);
@@ -70,7 +71,8 @@ else if(key==='contacts')await contacts(c);
 else if(key==='settings')await settings(c);
 else await sector(c,key);
 }catch(e){c.append(empty(fail(e)))}}
-async function callAction(payload){const {data,error}=await db.functions.invoke('stone-sc-actions',{body:payload});if(error)throw error;if(data?.error)throw new Error(data.error);return data}\nasync function activation(c){
+async function callAction(payload){const {data,error}=await db.functions.invoke('stone-sc-actions',{body:payload});if(error)throw error;if(data?.error)throw new Error(data.error);return data}
+async function activation(c){
  c.append(panel('تفعيل الحساب','يظهر هذا القسم قبل فتح بقية تطبيقات المدينة. أرسل طلباً واحداً وانتظر اعتماد الإدارة.'));
  if(profile.status==='active'){c.append(panel('الحساب مفعّل','تم اعتماد حسابك. يمكنك استخدام تطبيقات STONE SC.'));return}
  if(profile.status==='suspended'||profile.status==='closed'){c.append(panel('الحساب غير متاح','حالة الحساب الحالية: '+statusText(profile.status)+'. تواصل مع إدارة المدينة.'));return}
