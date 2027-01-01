@@ -258,12 +258,31 @@ async function phoneApp(c){
   .subscribe();
 }
 async function contacts(c){
- c.append(panel('جهات الاتصال','أضف أسماء إلى دليلك الخاص. هذه قائمة شخصية لحسابك.'));
+ c.append(panel('جهات الاتصال','احفظ لاعبي STONE CITY في دليلك باستخدام رقم جوالهم الداخلي.'));
  let [w,label]=field('اسم جهة الاتصال','الاسم');
- c.append(w,button('حفظ جهة الاتصال',async()=>{if(!label.value.trim())return alert('اكتب الاسم');let {error}=await db.from('contacts').insert({owner_id:currentUser.id,label:label.value.trim(),contact_user_id:null});if(error)alert(fail(error));else openApp('contacts')}));
+ let [pw,phone]=field('رقم الجوال','05XXXXXXXX','tel');phone.maxLength=10;phone.inputMode='numeric';
+ c.append(w,pw,button('حفظ جهة الاتصال',async()=>{
+   if(!label.value.trim())return alert('اكتب الاسم');
+   let linked=null,phoneLabel=null;
+   if(phone.value.trim()){
+     const v=phone.value.replace(/\\D/g,'');
+     if(!/^05\\d{8}$/.test(v))return alert('رقم STONE CITY يجب أن يتكون من 10 أرقام ويبدأ بـ 05');
+     const {data,error}=await db.rpc('lookup_stone_phone',{p_phone_number:v});
+     if(error)return alert(fail(error));
+     linked=Array.isArray(data)?data[0]:data;
+     if(!linked)return alert('لم يتم العثور على لاعب نشط بهذا الرقم');
+     phoneLabel=linked.phone_number;
+   }
+   const {error}=await db.from('contacts').insert({owner_id:currentUser.id,label:label.value.trim(),contact_user_id:linked?.user_id||null,phone_label:phoneLabel});
+   if(error)alert(fail(error));else openApp('contacts')
+ }));
  let {data,error}=await db.from('contacts').select('id,label,contact_user_id,phone_label').order('created_at',{ascending:false});if(error)throw error;
  if(!data.length)c.append(empty('قائمة جهات الاتصال فارغة.'));
- data.forEach(x=>{let p=el('div','item');let d=el('div');d.append(el('strong','',x.label),el('small','',x.phone_label||'جهة اتصال محلية'));p.append(d,button('حذف',async()=>{let {error}=await db.from('contacts').delete().eq('id',x.id);if(error)alert(fail(error));else openApp('contacts')},'danger'));c.append(p)})
+ for(const x of data){
+   let d=el('div','item');let info=el('div');
+   info.append(el('strong','',x.label),el('small','',x.phone_label||'جهة اتصال محلية'));
+   d.append(info,button('حذف',async()=>{let {error}=await db.from('contacts').delete().eq('id',x.id);if(error)alert(fail(error));else openApp('contacts')},'danger'));c.append(d)
+ }
 }
 async function settings(c){c.append(panel('الملف الشخصي','حدّث الاسم الظاهر واللغة.'));let [w,n]=field('الاسم الظاهر','اسمك');n.value=profile.display_name||'';let [l,lang]=field('اللغة','ar أو en');lang.value=profile.preferred_language||'ar';c.append(w,l,button('حفظ التغييرات',async()=>{let {error}=await db.from('profiles').update({display_name:n.value.trim(),preferred_language:lang.value==='en'?'en':'ar'}).eq('id',currentUser.id);if(error)alert(fail(error));else{await loadProfile();alert('تم الحفظ')}}));c.append(button('قفل الهاتف',()=>showPinScreen(),'secondary'))}
 function goHome(){if(currentUser)screen('home')}
