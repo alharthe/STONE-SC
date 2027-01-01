@@ -94,6 +94,7 @@ else if(key==='bank')await bank(c);
 else if(key==='government')await documents(c);
 else if(key==='messages')await messages(c);
 else if(key==='phone')await phoneApp(c);
+else if(key==='police')await policeApp(c);
 else if(key==='contacts')await contacts(c);
 else if(key==='settings')await settings(c);
 else if(key==='camera')await cameraApp(c);
@@ -185,6 +186,66 @@ async function sector(c,key){
  const {data:canCreate,error:ce}=await db.rpc('user_has_stone_permission',{p_sector_id:key,p_permission:'create'});if(ce)throw ce;
  if(canCreate){const form=el('div','panel');form.append(el('h3','','إضافة سجل جديد'));const [tw,title]=field('عنوان السجل','اكتب عنواناً واضحاً');const label=el('label','field');label.append(el('span','','التفاصيل'));const body=el('textarea');body.rows=4;body.maxLength=4000;body.placeholder='اكتب التفاصيل هنا';body.style.cssText='width:100%;background:#101010;border:1px solid #39352b;color:#fff;border-radius:12px;padding:13px;outline:none';label.append(body);form.append(tw,label,button('حفظ السجل',async()=>{if(title.value.trim().length<2||!body.value.trim())return alert('أكمل العنوان والتفاصيل');const {error}=await db.from('sector_records').insert({sector_id:key,created_by:currentUser.id,title:title.value.trim(),body:{text:body.value.trim()}});if(error)alert(fail(error));else openApp(key)}));c.append(form)}
  const {data:records,error:e}=await db.from('sector_records').select('id,title,body,created_at').eq('sector_id',key).order('created_at',{ascending:false}).limit(30);if(e)throw e;c.append(el('div','section-title','سجلات القطاع'));if(!records.length)c.append(empty('لا توجد سجلات متاحة.'));records.forEach(r=>c.append(panel(r.title,typeof r.body?.text==='string'?r.body.text:JSON.stringify(r.body))));
+}
+async function policeApp(c){
+ const {data:canView,error:ve}=await db.rpc('user_has_stone_permission',{p_sector_id:'police',p_permission:'view'});
+ if(ve)throw ve;
+ if(!canView){c.append(empty('هذا التطبيق مخصص لأعضاء الشرطة الذين لديهم صلاحية العرض.'));return}
+ const {data:membership,error:me}=await db.from('sector_memberships').select('role_key').eq('sector_id','police').eq('user_id',currentUser.id).maybeSingle();
+ if(me)throw me;
+ if(!membership){c.append(empty('لا توجد عضوية شرطة مرتبطة بحسابك.'));return}
+ c.append(panel('ضبط الجوالات','ابحث عن صاحب الرقم الداخلي، ثم سجّل ضبط الجوال مع رقم القضية والسبب. هذا إجراء تمثيلي داخل STONE CITY فقط.'));
+ const {data:canCreate,error:ce}=await db.rpc('user_has_stone_permission',{p_sector_id:'police',p_permission:'create'});
+ if(ce)throw ce;
+ const form=el('div','panel');form.append(el('h3','','الاستعلام عن جوال'));
+ const [phoneWrap,phone]=field('رقم جوال STONE CITY','05XXXXXXXX','tel');phone.maxLength=10;phone.inputMode='numeric';
+ const result=empty('أدخل رقم الجوال للبحث عن صاحبه.');
+ let target=null;
+ const search=button('بحث عن صاحب الرقم',async()=>{
+  const value=phone.value.replace(/\\D/g,'');
+  if(!/^05\\d{8}$/.test(value)){result.textContent='أدخل رقم STONE CITY صحيحاً من 10 أرقام.';return}
+  search.disabled=true;target=null;
+  try{
+   const {data,error}=await db.rpc('lookup_stone_phone',{p_phone_number:value});
+   if(error)throw error;
+   const person=Array.isArray(data)?data[0]:data;
+   if(!person){result.textContent='لا يوجد لاعب نشط بهذا الرقم.';return}
+   target=person;result.replaceChildren(el('strong','',person.display_name||'لاعب STONE CITY'),el('small','', 'رقم العميل: '+person.customer_number+' • '+person.phone_number));
+   if(!canCreate)result.append(el('small','muted','يمكنك الاستعلام فقط؛ لا تملك صلاحية تسجيل الضبط.'));
+  }catch(e){result.textContent=fail(e)}
+  finally{search.disabled=false}
+ });
+ form.append(phoneWrap,search,result);c.append(form);
+ if(canCreate){
+  const seizure=el('div','panel');seizure.append(el('h3','','تسجيل ضبط الجوال'));
+  const [caseWrap,caseNo]=field('رقم القضية','مثال: SC-2027-001');
+  const reasonLabel=el('label','field');reasonLabel.append(el('span','','سبب الضبط'));
+  const reason=el('textarea');reason.rows=3;reason.maxLength=1000;reason.placeholder='اكتب سبب الإجراء داخل الرول بلاي';
+  reason.style.cssText='width:100%;background:#101010;border:1px solid #39352b;color:#fff;border-radius:12px;padding:13px;outline:none';reasonLabel.append(reason);
+  const save=button('تأكيد تسجيل الضبط',async()=>{
+   if(!target){alert('ابحث عن صاحب الجوال أولاً.');return}
+   if(caseNo.value.trim().length<2||reason.value.trim().length<5){alert('أدخل رقم القضية وسبباً واضحاً.');return}
+   save.disabled=true;
+   try{
+    const {error}=await db.from('police_phone_seizures').insert({subject_user_id:target.user_id,officer_user_id:currentUser.id,subject_phone_number:target.phone_number,case_number:caseNo.value.trim(),reason:reason.value.trim()});
+    if(error)throw error;
+    seizure.replaceChildren(panel('تم تسجيل الضبط','تم حفظ الإجراء وربطه بالقضية '+caseNo.value.trim()+'.'));
+    await loadSeizures();
+   }catch(e){alert(fail(e))}
+   finally{save.disabled=false}
+  });
+  seizure.append(caseWrap,reasonLabel,save);c.append(seizure);
+ }
+ const records=el('div','panel');c.append(records);
+ async function loadSeizures(){
+  records.replaceChildren(el('h3','','سجل ضبط الجوالات'));
+  const {data,error}=await db.from('police_phone_seizures').select('id,subject_phone_number,case_number,reason,status,created_at').order('created_at',{ascending:false}).limit(30);
+  if(error)throw error;
+  if(!data?.length){records.append(empty('لا توجد سجلات ضبط.'));return}
+  data.forEach(row=>records.append(panel('قضية '+row.case_number,row.subject_phone_number+' • '+(row.status==='seized'?'الجوال مضبوط':'تم الإفراج')+' • '+row.reason+' • '+new Date(row.created_at).toLocaleString('ar'))));
+ }
+ await loadSeizures();
+ c.append(panel('حدود الصلاحيات','البحث يعرض اسم الشخصية ورقم العميل ورقم الجوال فقط. لا يتيح قراءة الرسائل أو الصور أو البيانات الخاصة. فحص المحتويات يحتاج صلاحية وإجراء مستقلين.'));
 }
 async function messages(c){
  c.append(panel('الرسائل','أرسل واستقبل الرسائل بين حسابات STONE SC باستخدام رقم العميل الظاهر في الصفحة الرئيسية.'));
