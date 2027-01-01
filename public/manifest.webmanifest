@@ -1,0 +1,16 @@
+{
+  "name": "STONE SC",
+  "short_name": "STONE SC",
+  "description": "STONE City digital roleplay platform",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
