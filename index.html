@@ -202,8 +202,8 @@ async function policeApp(c){
  const result=empty('أدخل رقم الجوال للبحث عن صاحبه.');
  let target=null;
  const search=button('بحث عن صاحب الرقم',async()=>{
-  const value=phone.value.replace(/\\D/g,'');
-  if(!/^05\\d{8}$/.test(value)){result.textContent='أدخل رقم STONE CITY صحيحاً من 10 أرقام.';return}
+  const value=phone.value.replace(/\D/g,'');
+  if(!/^05\d{8}$/.test(value)){result.textContent='أدخل رقم STONE CITY صحيحاً من 10 أرقام.';return}
   search.disabled=true;target=null;
   try{
    const {data,error}=await db.rpc('lookup_stone_phone',{p_phone_number:value});
