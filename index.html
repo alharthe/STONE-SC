@@ -265,8 +265,8 @@ async function contacts(c){
    if(!label.value.trim())return alert('اكتب الاسم');
    let linked=null,phoneLabel=null;
    if(phone.value.trim()){
-     const v=phone.value.replace(/\\D/g,'');
-     if(!/^05\\d{8}$/.test(v))return alert('رقم STONE CITY يجب أن يتكون من 10 أرقام ويبدأ بـ 05');
+     const v=phone.value.replace(/\D/g,'');
+     if(!/^05\d{8}$/.test(v))return alert('رقم STONE CITY يجب أن يتكون من 10 أرقام ويبدأ بـ 05');
      const {data,error}=await db.rpc('lookup_stone_phone',{p_phone_number:v});
      if(error)return alert(fail(error));
      linked=Array.isArray(data)?data[0]:data;
