@@ -19,6 +19,7 @@
 <div class="banner"><small>WELCOME TO STONE CITY</small><h3>كل المدينة في جهاز واحد.</h3><p>منصة محاكاة للمدينة بتطبيقات مستقلة وبيانات مرتبطة بحسابك.</p><button class="secondary" id="install">إضافة إلى الشاشة الرئيسية</button></div>
 <div class="grid2"><div class="tile"><strong>رقم العميل</strong><small id="customerNo">جارٍ التحميل…</small></div><div class="tile"><strong>حالة الحساب</strong><small id="accountStatus">جارٍ التحميل…</small></div></div>
 <div class="section-title">التطبيقات الرئيسية</div><div class="app-pager" id="appPager"><div class="app-page" id="appPageA">
+<button class="app" data-app="phone"><div class="ico">☎</div><b>الهاتف</b><span>اتصال وأرقام اللاعبين</span></button>
 <button class="app" data-app="activation"><div class="ico">✓</div><b>التفعيل</b><span>اعتماد الحساب</span></button>
 <button class="app" data-app="government"><div class="ico">⌂</div><b>الحكومة</b><span>الوثائق والطلبات</span></button>
 <button class="app" data-app="police"><div class="ico" style="background:#14243a;color:#77b5ff">✦</div><b>الشرطة</b><span>قطاع الشرطة</span></button>
@@ -42,7 +43,7 @@
 const SUPABASE_URL='https://pkhrmxkuihfvtizkcdmn.supabase.co';
 const SUPABASE_KEY='sb_publishable_wH8lME06VwWJPtscuso3hw_IDrbYiaj';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=s=>document.querySelector(s);let currentUser=null,profile=null,currentApp='';const PIN_KEY='stone_city_device_pin_v1';
+const $=s=>document.querySelector(s);let currentUser=null,profile=null,currentApp='',phoneChannel=null;const PIN_KEY='stone_city_device_pin_v1';
 const apps={
 activation:['تفعيل الحساب','اعتماد حساب STONE SC','أرسل طلب التفعيل وانتظر مراجعة الإدارة.'],
 government:['الحكومة','الخدمات والوثائق المدنية','إدارة طلبات الوثائق الحكومية ومتابعة حالتها.'],
@@ -52,6 +53,7 @@ gangs:['العصابات','ملفات الفرق في لعب الأدوار','م
 bank:['البنك','الخدمات المالية داخل المدينة','الأرصدة والعمليات المعروضة افتراضية بالكامل وليست أموالاً حقيقية.'],
 citizen:['المواطن','ملف المواطن والشخصيات','أنشئ شخصياتك وتابع بياناتها داخل المدينة.'],
 messages:['الرسائل','مركز المراسلات','أرسل رسائل نصية إلى حسابات مسجلة في النظام.'],
+phone:['الهاتف','أرقام واتصالات المدينة','اتصل باللاعبين عبر أرقام STONE CITY الداخلية.'],
 contacts:['جهات الاتصال','دليل جهات الاتصال','أضف جهات الاتصال المرتبطة بحسابك.'],
 settings:['الإعدادات','إعدادات الحساب','تحكم ببيانات الملف الشخصي والجلسة.'],
 camera:['الكاميرا','كاميرا STONE CITY','التقط صورة أو اختر صورة من جهازك للعرض داخل الهاتف.'],
@@ -59,7 +61,8 @@ status:['الحالات','حالات المدينة','انشر حالة نصية
 social:['STONE SOCIAL','شبكة المدينة','منشورات محلية تجريبية لعالم لعب الأدوار.'],
 admin:['لوحة الإدارة','إدارة STONE CITY','طلبات التفعيل والأعضاء والقطاعات والصلاحيات.']
 };
-function appIconUrl(key){const D={"activation":["#183b31","#52c99b","M32 9l17 7v12c0 11-7 18-17 23C22 46 15 39 15 28V16z M23 31l6 6 13-15"],"government":["#46351a","#e7bd64","M10 24L32 10l22 14M15 25h34M18 27v17m9-17v17m10-17v17m9-17v17M13 47h38"],"police":["#102c4d","#79baff","M32 9l18 8v12c0 12-8 19-18 24-10-5-18-12-18-24V17z M32 19v22m-9-11h18"],"intelligence":["#29263e","#b6a8f4","M32 10c-13 0-23 10-23 22s10 22 23 22 23-10 23-22S45 10 32 10z M9 32h46M32 10c8 8 8 36 0 44M32 10c-8 8-8 36 0 44"],"gangs":["#40251d","#d99a73","M32 10l20 12v20L32 54 12 42V22z M21 29h22M21 37h22"],"bank":["#3d3018","#e5c06d","M9 23L32 10l23 13M13 25h38M17 27v17m10-17v17m10-17v17m10-17v17M11 47h42"],"citizen":["#24343a","#a9d5dd","M32 11a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M14 53c1-11 8-17 18-17s17 6 18 17"],"messages":["#173c35","#6be0b6","M10 15h44v29H29L17 53v-9h-7z M19 25h26M19 33h19"],"contacts":["#303746","#b8c7e8","M12 12h40v40H12z M23 25a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M17 44c1-8 5-12 12-12s11 4 12 12"],"settings":["#343434","#dddddd","M32 11v7m0 28v7M11 32h7m28 0h7M17 17l5 5m20 20 5 5m0-30-5 5M22 42l-5 5 M32 22a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"],
+function appIconUrl(key){const D={"activation":["#183b31","#52c99b","M32 9l17 7v12c0 11-7 18-17 23C22 46 15 39 15 28V16z M23 31l6 6 13-15"],"government":["#46351a","#e7bd64","M10 24L32 10l22 14M15 25h34M18 27v17m9-17v17m10-17v17m9-17v17M13 47h38"],"police":["#102c4d","#79baff","M32 9l18 8v12c0 12-8 19-18 24-10-5-18-12-18-24V17z M32 19v22m-9-11h18"],"intelligence":["#29263e","#b6a8f4","M32 10c-13 0-23 10-23 22s10 22 23 22 23-10 23-22S45 10 32 10z M9 32h46M32 10c8 8 8 36 0 44M32 10c-8 8-8 36 0 44"],"gangs":["#40251d","#d99a73","M32 10l20 12v20L32 54 12 42V22z M21 29h22M21 37h22"],"bank":["#3d3018","#e5c06d","M9 23L32 10l23 13M13 25h38M17 27v17m10-17v17m10-17v17m10-17v17M11 47h42"],"citizen":["#24343a","#a9d5dd","M32 11a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M14 53c1-11 8-17 18-17s17 6 18 17"],"messages":["#173c35","#6be0b6","M10 15h44v29H29L17 53v-9h-7z M19 25h26M19 33h19"],"phone":["#2b281b","#e5c36d","M19 11h8l4 11-6 5c3 6 6 9 12 12l5-6 11 4v8c0 4-4 7-8 6-18-4-32-18-36-36-1-4 2-8 6-8z"],
+"contacts":["#303746","#b8c7e8","M12 12h40v40H12z M23 25a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M17 44c1-8 5-12 12-12s11 4 12 12"],"settings":["#343434","#dddddd","M32 11v7m0 28v7M11 32h7m28 0h7M17 17l5 5m20 20 5 5m0-30-5 5M22 42l-5 5 M32 22a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"],
 "camera":["#292929","#f2d58b","M10 22h11l4-6h14l4 6h11v28H10z M32 25a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"],
 "status":["#392b48","#d7b4ff","M32 9a23 23 0 1 0 0 46 23 23 0 0 0 0-46z M32 17a15 15 0 1 0 0 30 15 15 0 0 0 0-30z"],
 "social":["#183b39","#83e1ce","M12 17h40v30H12z M20 27h24M20 35h17M20 42h11"],
@@ -90,6 +93,7 @@ else if(key==='citizen')await characters(c);
 else if(key==='bank')await bank(c);
 else if(key==='government')await documents(c);
 else if(key==='messages')await messages(c);
+else if(key==='phone')await phoneApp(c);
 else if(key==='contacts')await contacts(c);
 else if(key==='settings')await settings(c);
 else if(key==='camera')await cameraApp(c);
@@ -185,6 +189,73 @@ async function messages(c){
  for(const m of data){let p=panel(m.sender_id===currentUser.id?'رسالة صادرة':'رسالة واردة',m.body);p.append(el('small','muted',new Date(m.created_at).toLocaleString('ar')));c.append(p);
   if(m.recipient_id===currentUser.id&&!m.read_at){p.append(button('تحديد كمقروءة',async()=>{let {error}=await db.from('messages').update({read_at:new Date().toISOString()}).eq('id',m.id);if(error)alert(fail(error));else openApp('messages')},'secondary'))}
  }
+}
+
+async function phoneApp(c){
+ if(profile.status!=='active'){c.append(empty('يجب تفعيل حسابك أولاً لاستخدام الهاتف.'));return}
+ c.append(panel('رقمك في STONE CITY','هذا رقم داخلي للعب داخل المدينة فقط، ولا يستقبل اتصالات من شبكة الهاتف الحقيقية.'),
+   panel('رقم جوالك',profile.phone_number||'جارٍ إنشاء الرقم…'));
+ const search=el('div','panel');search.append(el('h3','','الاتصال بلاعب'));
+ const [fw,number]=field('رقم STONE CITY','05XXXXXXXX','tel');number.maxLength=10;number.inputMode='numeric';number.value='';
+ const result=el('div','empty','اكتب رقم اللاعب للبحث عنه.');
+ const lookupBtn=button('البحث عن الرقم',async()=>{
+   const v=number.value.replace(/\D/g,'');
+   if(!/^05\d{8}$/.test(v)){result.textContent='أدخل رقم STONE CITY المكوّن من 10 أرقام.';return}
+   lookupBtn.disabled=true;
+   try{
+     const {data,error}=await db.rpc('lookup_stone_phone',{p_phone_number:v});
+     if(error)throw error;
+     const target=Array.isArray(data)?data[0]:data;
+     result.replaceChildren();
+     if(!target){result.textContent='لم يتم العثور على لاعب نشط بهذا الرقم.';return}
+     result.append(el('strong','',target.display_name),el('small','','رقم العميل: '+target.customer_number+' • '+target.phone_number));
+     result.append(button('اتصال',async()=>{
+       try{
+         const {data:call,error:callError}=await db.from('phone_calls').insert({caller_id:currentUser.id,receiver_id:target.user_id,status:'ringing'}).select().single();
+         if(callError)throw callError;
+         result.textContent='جارٍ الاتصال بـ '+target.display_name+'…';
+         await loadPhoneHistory(c);
+       }catch(e){alert(fail(e))}
+     }));
+   }catch(e){result.textContent=fail(e)}
+   finally{lookupBtn.disabled=false}
+ });
+ search.append(fw,result,lookupBtn);c.append(search);
+ const incoming=el('div','panel');incoming.append(el('h3','','المكالمات الواردة'));c.append(incoming);
+ const history=el('div','panel');history.append(el('h3','','سجل المكالمات'));c.append(history);
+ async function refresh(){
+   const {data:ins,error:ie}=await db.from('phone_calls').select('id,caller_id,receiver_id,status,created_at').eq('receiver_id',currentUser.id).eq('status','ringing').order('created_at',{ascending:false});
+   if(ie)throw ie;
+   incoming.replaceChildren(el('h3','','المكالمات الواردة'));
+   if(!ins?.length)incoming.append(empty('لا توجد مكالمات واردة.'));
+   for(const call of (ins||[])){
+     const {data:caller}=await db.from('profiles').select('display_name,phone_number').eq('id',call.caller_id).maybeSingle();
+     incoming.append(panel('اتصال وارد', (caller?.display_name||'لاعب')+' • '+(caller?.phone_number||'رقم مخفي')));
+     incoming.append(button('قبول',async()=>{const {error}=await db.from('phone_calls').update({status:'accepted'}).eq('id',call.id);if(error)alert(fail(error));else refresh()},'primary'));
+     incoming.append(button('رفض',async()=>{const {error}=await db.from('phone_calls').update({status:'rejected'}).eq('id',call.id);if(error)alert(fail(error));else refresh()},'secondary'));
+   }
+   await loadPhoneHistory(history);
+ }
+ async function loadPhoneHistory(target){
+   const box=target||history;
+   const {data,error}=await db.from('phone_calls').select('id,caller_id,receiver_id,status,created_at').or('caller_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(12);
+   if(error)throw error;
+   box.replaceChildren(el('h3','','سجل المكالمات'));
+   if(!data?.length){box.append(empty('لا توجد مكالمات حتى الآن.'));return}
+   for(const call of data){
+     const other=call.caller_id===currentUser.id?call.receiver_id:call.caller_id;
+     const {data:p}=await db.from('profiles').select('display_name,phone_number').eq('id',other).maybeSingle();
+     const label=call.status==='ringing'?'يرن':call.status==='accepted'?'جارية':call.status==='rejected'?'مرفوضة':call.status==='missed'?'فائتة':'منتهية';
+     box.append(panel((call.caller_id===currentUser.id?'صادرة إلى ':'من ')+(p?.display_name||'لاعب'),(p?.phone_number||'')+' • '+label+' • '+new Date(call.created_at).toLocaleString('ar-SA')));
+     if(call.status==='accepted')box.append(button('إنهاء المكالمة',async()=>{const {error}=await db.from('phone_calls').update({status:'ended'}).eq('id',call.id);if(error)alert(fail(error));else refresh()},'secondary'));
+   }
+ }
+ await refresh();
+ if(phoneChannel){await db.removeChannel(phoneChannel);phoneChannel=null}
+ phoneChannel=db.channel('stone-phone-'+currentUser.id)
+  .on('postgres_changes',{event:'*',schema:'public',table:'phone_calls',filter:'caller_id=eq.'+currentUser.id},()=>{if(currentApp==='phone')refresh().catch(e=>console.error(e))})
+  .on('postgres_changes',{event:'*',schema:'public',table:'phone_calls',filter:'receiver_id=eq.'+currentUser.id},()=>{if(currentApp==='phone')refresh().catch(e=>console.error(e))})
+  .subscribe();
 }
 async function contacts(c){
  c.append(panel('جهات الاتصال','أضف أسماء إلى دليلك الخاص. هذه قائمة شخصية لحسابك.'));
