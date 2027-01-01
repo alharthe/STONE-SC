@@ -214,7 +214,7 @@ async function phoneApp(c){
          const {data:call,error:callError}=await db.from('phone_calls').insert({caller_id:currentUser.id,receiver_id:target.user_id,status:'ringing'}).select().single();
          if(callError)throw callError;
          result.textContent='جارٍ الاتصال بـ '+target.display_name+'…';
-         await loadPhoneHistory(c);
+         await refresh();
        }catch(e){alert(fail(e))}
      }));
    }catch(e){result.textContent=fail(e)}
@@ -229,7 +229,7 @@ async function phoneApp(c){
    incoming.replaceChildren(el('h3','','المكالمات الواردة'));
    if(!ins?.length)incoming.append(empty('لا توجد مكالمات واردة.'));
    for(const call of (ins||[])){
-     const {data:caller}=await db.from('profiles').select('display_name,phone_number').eq('id',call.caller_id).maybeSingle();
+     const {data:caller}=await db.rpc('get_stone_phone_peer',{p_user_id:call.caller_id}).maybeSingle();
      incoming.append(panel('اتصال وارد', (caller?.display_name||'لاعب')+' • '+(caller?.phone_number||'رقم مخفي')));
      incoming.append(button('قبول',async()=>{const {error}=await db.from('phone_calls').update({status:'accepted'}).eq('id',call.id);if(error)alert(fail(error));else refresh()},'primary'));
      incoming.append(button('رفض',async()=>{const {error}=await db.from('phone_calls').update({status:'rejected'}).eq('id',call.id);if(error)alert(fail(error));else refresh()},'secondary'));
@@ -244,7 +244,7 @@ async function phoneApp(c){
    if(!data?.length){box.append(empty('لا توجد مكالمات حتى الآن.'));return}
    for(const call of data){
      const other=call.caller_id===currentUser.id?call.receiver_id:call.caller_id;
-     const {data:p}=await db.from('profiles').select('display_name,phone_number').eq('id',other).maybeSingle();
+     const {data:p}=await db.rpc('get_stone_phone_peer',{p_user_id:other}).maybeSingle();
      const label=call.status==='ringing'?'يرن':call.status==='accepted'?'جارية':call.status==='rejected'?'مرفوضة':call.status==='missed'?'فائتة':'منتهية';
      box.append(panel((call.caller_id===currentUser.id?'صادرة إلى ':'من ')+(p?.display_name||'لاعب'),(p?.phone_number||'')+' • '+label+' • '+new Date(call.created_at).toLocaleString('ar-SA')));
      if(call.status==='accepted')box.append(button('إنهاء المكالمة',async()=>{const {error}=await db.from('phone_calls').update({status:'ended'}).eq('id',call.id);if(error)alert(fail(error));else refresh()},'secondary'));
