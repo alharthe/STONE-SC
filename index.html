@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="STONE SC — منصة المدينة الرقمية"><link rel="manifest" href="manifest.webmanifest">
-<title>STONE SC</title>
+<title>STONE CITY PHONE</title>
 <style>
 :root{--bg:#090909;--panel:#151515;--gold:#d5ad55;--muted:#929292;--line:#2b2b2b;--blue:#72adf2}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#342713 0,#101010 39%,#080808 75%);color:#f5f1e8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.55;cursor:wait;transform:none!important}.shell{max-width:560px;min-height:100vh;margin:auto;padding:env(safe-area-inset-top) 17px env(safe-area-inset-bottom);display:flex;flex-direction:column}.top{display:flex;justify-content:space-between;align-items:center;padding:17px 2px;color:#aaa;font-size:12px;position:relative}.clock-stack{display:flex;flex-direction:column;gap:3px;min-width:78px}.clock-stack #date{font-size:9px;color:#777}.top-home{width:30px;height:30px;border-radius:50%;border:1px solid #5a4827;background:#17140e;color:var(--gold);font-size:17px;line-height:1;display:grid;place-items:center}.brand{letter-spacing:4px;color:var(--gold);font-weight:900;font-size:21px}.screen{display:none;flex:1}.screen.active{display:block}.authwrap{min-height:77vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.emblem{width:88px;height:88px;border:1px solid #8e7137;border-radius:27px;display:grid;place-items:center;color:var(--gold);font-size:32px;font-weight:900;box-shadow:0 0 35px #b78a2922;margin-bottom:22px}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px}.authwrap h1{font-size:28px;margin:10px 0}.muted{color:var(--muted);font-size:13px;line-height:1.7}.form{width:100%;max-width:380px;text-align:right;margin-top:18px}.field{display:block;margin:11px 0}.field span{display:block;color:#c9b98f;font-size:12px;margin:0 3px 7px}.field input,.field textarea,.field select{width:100%;background:#101010;border:1px solid #39352b;color:#fff;border-radius:12px;padding:13px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--gold)}.primary,.secondary,.danger{border:0;border-radius:13px;padding:13px 17px;font-weight:800;width:100%}.primary{background:linear-gradient(135deg,#e1c276,#a77c2d);color:#17120a}.secondary{background:#242424;color:#eee;border:1px solid #3a3a3a}.danger{background:#321b1b;color:#ffbaba;border:1px solid #633030}.switch{background:none;border:0;color:var(--gold);padding:14px}.error{color:#ff8b8b;font-size:12px;min-height:20px}.header{padding:17px 0 12px;display:flex;justify-content:space-between;align-items:center}.header h2{margin:0;font-size:24px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.status{border:1px solid #544526;padding:8px 10px;border-radius:12px;color:var(--gold);font-size:11px}.banner{border:1px solid #594727;background:linear-gradient(115deg,#211a0d,#15120d 65%,#171717);border-radius:19px;padding:19px;margin:12px 0 20px}.banner small{color:var(--gold);letter-spacing:2px}.banner h3{font-size:22px;margin:8px 0}.banner p{margin:0;color:#b9b3a6;font-size:13px;line-height:1.8}.section-title{font-size:13px;color:#c9b98f;margin:20px 2px 12px}.app-pager{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;direction:ltr;touch-action:pan-y;overscroll-behavior-x:contain}.app-pager::-webkit-scrollbar{display:none}.app-page{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:104px;gap:15px 10px;padding:12px 2px 5px;direction:rtl}.app{border:0;background:transparent;border-radius:17px;min-height:96px;padding:4px 3px;text-align:center;color:#f4f0e7;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px}.app:active{transform:scale(.94)}.ico{width:61px;height:61px;border-radius:19px;margin:0 auto;display:grid;place-items:center;background:transparent;overflow:hidden;box-shadow:0 7px 18px #0008}.ico img{width:100%;height:100%;display:block;object-fit:cover}.app b{display:block;font-size:11px;font-weight:600;text-shadow:0 1px 4px #000}.app span{display:none}.page-dots{display:flex;justify-content:center;gap:7px;padding:7px}.page-dot{width:6px;height:6px;border-radius:50%;background:#777}.page-dot.active{width:17px;border-radius:9px;background:#e1bd6d}.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px;margin:10px 0 4px;border:1px solid #ffffff18;border-radius:25px;background:#ffffff16;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.dock .app{min-height:70px}.dock .ico{width:52px;height:52px;border-radius:16px}.dock .app b{font-size:10px}.app b{display:block;font-size:12px}.app span{display:block;color:var(--muted);font-size:10px;margin-top:4px}.panel{background:#141414;border:1px solid var(--line);border-radius:17px;padding:15px;margin:13px 0}.panel h3{margin:0 0 8px;font-size:16px}.panel p{color:#aaa;font-size:13px;line-height:1.8;margin:0}.list{display:grid;gap:9px}.item{background:#1a1a1a;border:1px solid #303030;border-radius:13px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.item strong{font-size:13px}.item small{display:block;color:#999;font-size:11px;margin-top:5px}.tag{font-size:10px;color:var(--gold);border:1px solid #594727;border-radius:20px;padding:5px 8px;white-space:nowrap}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#1b1b1b;border:1px solid #303030;padding:13px;border-radius:13px}.tile strong{display:block;color:var(--gold);font-size:12px}.tile small{color:#999;font-size:11px}.back{background:#222;border:1px solid #393939;color:#eee;border-radius:11px;padding:10px 14px;margin:7px 0 13px}.nav{position:sticky;bottom:0;display:flex;justify-content:space-around;background:#0c0c0cee;border-top:1px solid var(--line);padding:12px 0 calc(11px + env(safe-area-inset-bottom));margin-top:20px}.nav button{background:none;border:0;color:#aaa;font-size:11px}.nav button:first-child{color:var(--gold)}footer{text-align:center;color:#626262;font-size:10px;padding:12px}.empty{padding:22px;text-align:center;color:#888;font-size:12px;border:1px dashed #393939;border-radius:13px}.home-indicator{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:max(7px,env(safe-area-inset-bottom));width:112px;height:5px;border:0;border-radius:99px;background:#fff;box-shadow:0 0 2px #0008;cursor:pointer;touch-action:none;padding:0}.home-indicator:active{opacity:.72}.inline{display:flex;gap:8px}.inline>*{flex:1}.hidden{display:none!important}
@@ -11,11 +11,11 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body><main class="shell">
-<div class="top"><button id="topHome" class="top-home" aria-label="العودة للشاشة الرئيسية" title="الشاشة الرئيسية">⌂</button><span class="brand">STONE SC</span><div class="clock-stack"><span id="time">--:--</span><span id="date">--</span></div></div>
+<div class="top"><button id="topHome" class="top-home" aria-label="العودة للشاشة الرئيسية" title="الشاشة الرئيسية">⌂</button><span class="brand">STONE CITY</span><div class="clock-stack"><span id="time">--:--</span><span id="date">--</span></div></div>
 <section id="auth" class="screen active"><div class="authwrap"><div class="emblem">SC</div><div class="eyebrow">STONE CITY SYSTEM</div><h1>مرحبا بك في هاتف STONE CITY</h1><p class="muted">هاتفك الرقمي جاهز.<br>أنشئ رمزك الخاص المكوّن من 4 أرقام.</p><div class="form"><button class="primary" id="loginStart">تسجيل الدخول</button><div class="error" id="phoneError"></div><p class="muted">لا يوجد بريد إلكتروني أو كلمة مرور.</p></div></div></section>
 <section id="identitySetup" class="screen"><button class="back" id="identityBack">← رجوع</button><div class="authwrap" style="min-height:65vh"><div class="eyebrow">STONE CITY ID</div><h1>اختيار المعرف</h1><p class="muted">اكتب اسم شخصيتك في الرول بلاي، وأنشئ رمز دخول من 4 أرقام لحفظ حسابك على هذا الجهاز.</p><div class="form"><label class="field"><span>معرف / اسم الرول بلاي</span><input id="roleplayName" maxlength="32" autocomplete="nickname" placeholder="مثال: Fahad_01"></label><label class="field"><span>رمز الدخول — 4 أرقام</span><input id="pinNew" inputmode="numeric" autocomplete="new-password" maxlength="4" type="password" placeholder="••••"></label><label class="field"><span>تأكيد الرمز</span><input id="pinConfirm" inputmode="numeric" autocomplete="new-password" maxlength="4" type="password" placeholder="••••"></label><button class="primary" id="saveIdentity">حفظ المعرف والدخول</button><div class="error" id="identityError"></div></div></div></section>
 <section id="pinUnlockScreen" class="screen"><button class="back" id="unlockBack">← رجوع</button><div class="authwrap" style="min-height:65vh"><div class="eyebrow">STONE CITY SECURITY</div><h1>أدخل رمزك</h1><p class="muted" id="savedIdentityName">مرحباً بعودتك</p><div class="form"><label class="field"><span>رمز الدخول</span><input id="pinEntry" inputmode="numeric" autocomplete="current-password" maxlength="4" type="password" placeholder="••••"></label><button class="primary" id="unlockPhone">فتح الهاتف</button><div class="error" id="unlockError"></div></div></div></section>
-<section id="home" class="screen"><div class="header"><div><h2>الرئيسية</h2><div class="sub" id="greeting">مساحتك الرقمية</div></div><div class="status">STONE • ONLINE</div></div>
+<section id="home" class="screen"><div class="header"><div><h2>الرئيسية</h2><div class="sub" id="greeting">مساحتك الرقمية</div></div><div class="status">STONE CITY • ONLINE</div></div>
 <div class="banner"><small>WELCOME TO STONE CITY</small><h3>كل المدينة في جهاز واحد.</h3><p>منصة محاكاة للمدينة بتطبيقات مستقلة وبيانات مرتبطة بحسابك.</p><button class="secondary" id="install">إضافة إلى الشاشة الرئيسية</button></div>
 <div class="grid2"><div class="tile"><strong>رقم العميل</strong><small id="customerNo">جارٍ التحميل…</small></div><div class="tile"><strong>حالة الحساب</strong><small id="accountStatus">جارٍ التحميل…</small></div></div>
 <div class="section-title">التطبيقات الرئيسية</div><div class="app-pager" id="appPager"><div class="app-page" id="appPageA">
@@ -33,6 +33,12 @@
 <button class="app" data-app="camera"><div class="ico">◉</div><b>الكاميرا</b><span>التقاط الصور</span></button>
 <button class="app" data-app="status"><div class="ico">◌</div><b>الحالات</b><span>يوميات المدينة</span></button>
 <button class="app" data-app="social"><div class="ico">◎</div><b>STONE SOCIAL</b><span>منشورات المدينة</span></button>
+<button class="app" data-app="maps"><div class="ico">⌖</div><b>الخرائط</b><span>خريطة المدينة</span></button>
+<button class="app" data-app="store"><div class="ico">▣</div><b>المتجر</b><span>متجر المدينة</span></button>
+<button class="app" data-app="emergency"><div class="ico">911</div><b>طوارئ 911</b><span>الطوارئ داخل المدينة</span></button>
+<button class="app" data-app="needs"><div class="ico">?</div><b>وش تحتاج؟</b><span>طلبات وخدمات</span></button>
+<button class="app" data-app="property"><div class="ico">⌂</div><b>ممتلكاتك</b><span>ممتلكات الشخصية</span></button>
+<button class="app" data-app="notifications"><div class="ico">♧</div><b>التنبيهات</b><span>إشعاراتك</span></button>
 <button class="app hidden" data-app="admin"><div class="ico">♛</div><b>الإدارة</b><span>إدارة النظام</span></button>
 </div></div><div class="page-dots" id="pageDots"><span class="page-dot active"></span><span class="page-dot"></span></div><div class="dock" id="dock"></div>
 </section>
@@ -59,13 +65,19 @@ settings:['الإعدادات','إعدادات الحساب','تحكم ببيا�
 camera:['الكاميرا','كاميرا STONE CITY','التقط صورة أو اختر صورة من جهازك للعرض داخل الهاتف.'],
 status:['الحالات','حالات المدينة','انشر حالة نصية محلية على هذا الجهاز.'],
 social:['STONE SOCIAL','شبكة المدينة','منشورات محلية تجريبية لعالم لعب الأدوار.'],
+maps:['الخرائط','خريطة STONE CITY','استكشف المدينة وابحث عن المواقع داخل عالم الرول بلاي.'],
+store:['المتجر','متجر STONE CITY','تصفح الخدمات والعناصر المتاحة داخل المدينة.'],
+emergency:['طوارئ 911','مركز الطوارئ','اتصال طوارئ تمثيلي داخل عالم STONE CITY RP فقط.'],
+needs:['وش تحتاج؟','مركز الطلبات','أرسل طلب خدمة إلى الجهات المتاحة داخل المدينة.'],
+property:['ممتلكاتك','ملف الممتلكات','استعرض الشخصيات والوثائق والحسابات المسجلة باسمك.'],
+notifications:['التنبيهات','مركز الإشعارات','تابع تنبيهات الرسائل والمكالمات وحالة حسابك.'],
 admin:['لوحة الإدارة','إدارة STONE CITY','طلبات التفعيل والأعضاء والقطاعات والصلاحيات.']
 };
 function appIconUrl(key){const D={"activation":["#183b31","#52c99b","M32 9l17 7v12c0 11-7 18-17 23C22 46 15 39 15 28V16z M23 31l6 6 13-15"],"government":["#46351a","#e7bd64","M10 24L32 10l22 14M15 25h34M18 27v17m9-17v17m10-17v17m9-17v17M13 47h38"],"police":["#102c4d","#79baff","M32 9l18 8v12c0 12-8 19-18 24-10-5-18-12-18-24V17z M32 19v22m-9-11h18"],"intelligence":["#29263e","#b6a8f4","M32 10c-13 0-23 10-23 22s10 22 23 22 23-10 23-22S45 10 32 10z M9 32h46M32 10c8 8 8 36 0 44M32 10c-8 8-8 36 0 44"],"gangs":["#40251d","#d99a73","M32 10l20 12v20L32 54 12 42V22z M21 29h22M21 37h22"],"bank":["#3d3018","#e5c06d","M9 23L32 10l23 13M13 25h38M17 27v17m10-17v17m10-17v17m10-17v17M11 47h42"],"citizen":["#24343a","#a9d5dd","M32 11a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M14 53c1-11 8-17 18-17s17 6 18 17"],"messages":["#173c35","#6be0b6","M10 15h44v29H29L17 53v-9h-7z M19 25h26M19 33h19"],"phone":["#2b281b","#e5c36d","M19 11h8l4 11-6 5c3 6 6 9 12 12l5-6 11 4v8c0 4-4 7-8 6-18-4-32-18-36-36-1-4 2-8 6-8z"],
 "contacts":["#303746","#b8c7e8","M12 12h40v40H12z M23 25a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M17 44c1-8 5-12 12-12s11 4 12 12"],"settings":["#343434","#dddddd","M32 11v7m0 28v7M11 32h7m28 0h7M17 17l5 5m20 20 5 5m0-30-5 5M22 42l-5 5 M32 22a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"],
 "camera":["#292929","#f2d58b","M10 22h11l4-6h14l4 6h11v28H10z M32 25a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"],
 "status":["#392b48","#d7b4ff","M32 9a23 23 0 1 0 0 46 23 23 0 0 0 0-46z M32 17a15 15 0 1 0 0 30 15 15 0 0 0 0-30z"],
-"social":["#183b39","#83e1ce","M12 17h40v30H12z M20 27h24M20 35h17M20 42h11"],
+"social":["#183b39","#83e1ce","M12 17h40v30H12z M20 27h24M20 35h17M20 42h11"],"maps":["#173b4a","#83d8e8","M12 12l14-5 12 5 14-5v40l-14 5-12-5-14 5z M26 7v40M38 12v40"],"store":["#3d2c18","#e9c46b","M10 24h44v29H10z M16 24l4-13h24l4 13M22 34h20"],"emergency":["#501d20","#ff7777","M32 8v48M8 32h48M17 17l30 30M47 17L17 47"],"needs":["#243a32","#9be0bd","M32 9a23 23 0 1 0 0 46 23 23 0 0 0 0-46z M24 24a8 8 0 1 1 14 5c-5 4-6 5-6 10M32 46v1"],"property":["#332d20","#e5c77f","M8 29L32 9l24 20M14 26v28h36V26M26 54V38h12v16"],"notifications":["#30354a","#bdc8f0","M15 45h34l-5-7V26a12 12 0 0 0-24 0v12z M27 51h10"],
 "admin":["#4a3817","#f0cb70","M32 9l7 13 15 2-11 11 3 16-14-7-14 7 3-16L10 24l15-2z"]};const [bg,fg,path]=D[key]||D.settings;const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="l"><stop stop-color="'+fg+'"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><path d="'+path+'" fill="none" stroke="url(#l)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19V9q0-5 5-5h10M60 45v10q0 5-5 5H45" fill="none" stroke="'+fg+'" stroke-opacity=".4" stroke-width="2"/></svg>';return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg)}function setupAppPages(){const pager=$('#appPager'),pageA=$('#appPageA');if(!pager||!pageA)return;const buttons=[...pageA.querySelectorAll('[data-app]')];const pageB=el('div','app-page');pageB.id='appPageB';buttons.forEach((b,i)=>{const holder=b.querySelector('.ico');if(holder){const img=el('img');img.alt=b.querySelector('b')?.textContent||'تطبيق';img.src=appIconUrl(b.dataset.app);holder.replaceChildren(img)}(i<5?pageA:pageB).append(b)});pager.append(pageB);const dock=$('#dock');['bank','messages','government','settings'].forEach(k=>{const original=buttons.find(b=>b.dataset.app===k);if(original){const clone=original.cloneNode(true);clone.classList.remove('hidden');dock.append(clone)}});const dots=[...$('#pageDots').children];pager.addEventListener('scroll',()=>{const idx=Math.round(pager.scrollLeft/(pager.clientWidth||1));dots.forEach((d,i)=>d.classList.toggle('active',i===idx))},{passive:true});document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>openApp(b.dataset.app))}
 function screen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));$('#nav').classList.toggle('hidden',id==='auth');$('#homeIndicator').classList.toggle('hidden',id==='auth')}
 function el(tag,cls,txt){let x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
@@ -100,6 +112,12 @@ else if(key==='settings')await settings(c);
 else if(key==='camera')await cameraApp(c);
 else if(key==='status')await localFeed(c,'status');
 else if(key==='social')await localFeed(c,'social');
+else if(key==='maps')await mapsApp(c);
+else if(key==='store')await storeApp(c);
+else if(key==='emergency')await emergencyApp(c);
+else if(key==='needs')await needsApp(c);
+else if(key==='property')await propertyApp(c);
+else if(key==='notifications')await notificationsApp(c);
 else if(key==='admin')await adminPanel(c);
 else await sector(c,key);
 }catch(e){c.append(empty(fail(e)))}}
@@ -325,6 +343,54 @@ async function phoneApp(c){
   .on('postgres_changes',{event:'*',schema:'public',table:'phone_calls',filter:'receiver_id=eq.'+currentUser.id},()=>{if(currentApp==='phone')refresh().catch(e=>console.error(e))})
   .subscribe();
 }
+
+async function mapsApp(c){
+ c.append(panel('خريطة STONE CITY','اكتب اسم موقع داخل المدينة لعرضه على الخريطة. هذه خريطة تنقل للرول بلاي وليست خدمة طوارئ حقيقية.'));
+ const [w,q]=field('ابحث عن موقع','مثال: مركز المدينة');
+ const frame=el('iframe');frame.title='خريطة STONE CITY';frame.loading='lazy';frame.referrerPolicy='no-referrer-when-downgrade';frame.style.cssText='width:100%;height:340px;border:1px solid #393939;border-radius:16px;background:#111';
+ const go=button('بحث على الخريطة',()=>{const term=q.value.trim()||'STONE CITY roleplay map';frame.src='https://www.google.com/maps?q='+encodeURIComponent(term)+'&output=embed'});
+ c.append(w,go,frame);go.click();
+}
+async function storeApp(c){
+ c.append(panel('متجر STONE CITY','متجر تجريبي لعرض الخدمات والعناصر الافتراضية داخل الرول بلاي. لا توجد مشتريات أو مدفوعات حقيقية.'));
+ const items=[['مركبات','تصفح المركبات المتاحة داخل المدينة','🚘'],['ملابس','ملابس وإكسسوارات الشخصيات','👕'],['منازل','عقارات سكنية افتراضية','🏠'],['خدمات','خدمات المدينة المتاحة','🛠️']];
+ const grid=el('div','list');items.forEach(([name,desc,ico])=>{const p=el('div','item');p.append(el('strong','',ico+'  '+name),el('span','tag','قريباً'));p.append(el('small','',desc));grid.append(p)});c.append(grid);
+}
+async function emergencyApp(c){
+ c.append(panel('مركز الطوارئ 911','نظام تمثيلي داخل STONE CITY RP. لا يتصل هذا التطبيق بخدمات الطوارئ الحقيقية.'));
+ const result=el('div','empty','اختر نوع البلاغ لإرساله داخل المدينة.');
+ const kinds=[['الشرطة','بلاغ أمني'],['الإسعاف','طلب إسعاف'],['الدفاع المدني','بلاغ حريق أو إنقاذ']];
+ kinds.forEach(([label,kind])=>c.append(button(label,()=>{result.textContent='تم تسجيل طلب '+kind+' كواجهة تجريبية داخل STONE CITY. لا يوجد إرسال فعلي إلى جهة طوارئ.'},'secondary')));
+ c.append(result);
+}
+async function needsApp(c){
+ c.append(panel('وش تحتاج؟','اختر الخدمة التي تحتاجها داخل المدينة وأرسل طلباً تجريبياً.'));
+ const [w,details]=field('تفاصيل الطلب','اكتب طلبك هنا');details.maxLength=500;
+ const select=el('select');select.className='field';[['خدمة عامة','خدمة عامة'],['مساعدة تقنية','مساعدة تقنية'],['مشكلة في المدينة','مشكلة في المدينة'],['طلب إدارة','طلب إدارة']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;select.append(o)});
+ c.append(select,w,button('إرسال الطلب',()=>{if(details.value.trim().length<4)return alert('اكتب تفاصيل الطلب أولاً.');const key='stone_city_needs_v1';const arr=JSON.parse(localStorage.getItem(key)||'[]');arr.unshift({type:select.value,details:details.value.trim(),at:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(arr.slice(0,30)));details.value='';alert('تم حفظ الطلب على هذا الجهاز.')} ,'primary'));
+ const saved=JSON.parse(localStorage.getItem('stone_city_needs_v1')||'[]');c.append(el('div','section-title','طلباتي على هذا الجهاز'));if(!saved.length)c.append(empty('لا توجد طلبات محفوظة.'));saved.forEach(x=>c.append(panel(x.type,x.details+' • '+new Date(x.at).toLocaleString('ar-SA'))));
+}
+async function propertyApp(c){
+ c.append(panel('ممتلكاتك','ملخص الوثائق والحسابات والشخصيات المسجلة في حسابك داخل STONE CITY.'));
+ const [chars,docs,accounts]=await Promise.all([
+  db.from('characters').select('id,character_name').order('created_at',{ascending:false}),
+  db.from('government_documents').select('id,document_type,document_number,status').order('created_at',{ascending:false}),
+  db.from('bank_accounts').select('id,account_number,currency,balance,status').order('created_at',{ascending:false})
+ ]);
+ for(const [label,res] of [['الشخصيات',chars],['الوثائق',docs],['الحسابات البنكية',accounts]]){if(res.error)throw res.error;c.append(el('div','section-title',label));if(!res.data?.length)c.append(empty('لا توجد بيانات مسجلة بعد.'));res.data?.forEach(x=>{let title=x.character_name||x.document_number||x.account_number||({identity:'هوية',license:'رخصة',job_card:'بطاقة عمل'}[x.document_type])||label;let desc=x.status?statusText(x.status):x.balance!==undefined?Number(x.balance).toLocaleString('en-US')+' '+x.currency:'مسجل';c.append(panel(title,desc))})}
+}
+async function notificationsApp(c){
+ c.append(panel('التنبيهات','آخر المعلومات المرتبطة بحسابك.'));
+ c.append(panel('حالة الحساب',statusText(profile.status)));
+ const [calls,msgs]=await Promise.all([
+  db.from('phone_calls').select('id,status,created_at,caller_id,receiver_id').or('caller_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(8),
+  db.from('messages').select('id,body,created_at,sender_id,recipient_id,read_at').or('sender_id.eq.'+currentUser.id+',recipient_id.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(8)
+ ]);
+ if(calls.error)throw calls.error;if(msgs.error)throw msgs.error;
+ c.append(el('div','section-title','المكالمات'));if(!calls.data?.length)c.append(empty('لا توجد مكالمات.'));calls.data?.forEach(x=>c.append(panel('مكالمة • '+(x.status==='ringing'?'واردة':x.status==='accepted'?'مقبولة':x.status==='rejected'?'مرفوضة':'منتهية'),new Date(x.created_at).toLocaleString('ar-SA'))));
+ c.append(el('div','section-title','الرسائل'));if(!msgs.data?.length)c.append(empty('لا توجد رسائل.'));msgs.data?.forEach(x=>c.append(panel(x.sender_id===currentUser.id?'رسالة صادرة':'رسالة واردة',x.body+' • '+new Date(x.created_at).toLocaleString('ar-SA'))));
+}
+
 async function contacts(c){
  c.append(panel('جهات الاتصال','احفظ لاعبي STONE CITY في دليلك باستخدام رقم جوالهم الداخلي.'));
  let [w,label]=field('اسم جهة الاتصال','الاسم');
